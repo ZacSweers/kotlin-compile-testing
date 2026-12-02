@@ -4,6 +4,11 @@ Changelog
 **Unreleased**
 --------------
 
+0.16.0
+------
+
+_2026-12-02_
+
 - Build against Kotlin `2.5.0`.
 
 0.15.0
