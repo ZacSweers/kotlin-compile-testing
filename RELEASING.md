@@ -1,6 +1,7 @@
 Releasing
 =========
 
-1. Update the `CHANGELOG.md` for the impending release.
-2. Run `./release.sh <version>`.
-3. Publish the release on the repo's releases tab.
+1. Add the release notes under `Unreleased` in `CHANGELOG.md` and commit them.
+2. From a clean, up-to-date `main`, authenticate with `gh auth login` and run `./release.sh <version>`. You can also pass `--patch`, `--minor`, or `--major`.
+
+The script dates the changelog entry, tags and publishes the release, then restores the previous snapshot version. It pushes both commits and the tag, then creates a GitHub Release with the changelog entry and GitHub’s generated notes.
