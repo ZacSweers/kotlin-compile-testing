@@ -3,7 +3,6 @@ package com.facebook.buck.jvm.java.javax.com.tschuchort.compiletesting.kapt
 import org.jetbrains.kotlin.cli.common.CLIConfigurationKeys
 import org.jetbrains.kotlin.cli.jvm.config.JavaSourceRoot
 import org.jetbrains.kotlin.cli.jvm.config.JvmClasspathRoot
-import org.jetbrains.kotlin.com.intellij.openapi.project.Project
 import org.jetbrains.kotlin.compiler.plugin.CompilerPluginRegistrar
 import org.jetbrains.kotlin.compiler.plugin.ExperimentalCompilerApi
 import org.jetbrains.kotlin.config.CommonConfigurationKeys
@@ -136,7 +135,7 @@ internal class KctKaptCompilerPluginRegistrar(
    * When aptOnly is true, and any of required kapt options was not passed, we just abort compilation by providing this extension.
    * */
   private class AbortAnalysisHandlerExtension : FirAnalysisHandlerExtension() {
-    override fun doAnalysis(project: Project, configuration: CompilerConfiguration) = true
+    override fun doAnalysis(configuration: CompilerConfiguration) = true
 
     override fun isApplicable(configuration: CompilerConfiguration) = true
   }
