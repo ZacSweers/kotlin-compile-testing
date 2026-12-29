@@ -62,7 +62,7 @@ internal inline fun <T> withSystemProperties(properties: Map<String, String>, f:
     return f()
   } finally {
     for ((key, value) in previousProperties) {
-      if (value != null) System.setProperty(key, value)
+      if (value != null) System.setProperty(key, value) else System.clearProperty(key)
     }
   }
 }
